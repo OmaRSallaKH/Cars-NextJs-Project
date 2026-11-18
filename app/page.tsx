@@ -41,17 +41,21 @@ function deleteCar(desiredCarId: number){
 
 export default function HomePage() {
 
-    const []
+    const [id, setId] = useState(carsArray.length);
 
-    function submitHandler(event: any){
+    function submitHandler(e: React.SyntheticEvent<HTMLFormElement>){
 
-  event.preventDefault();
+      setId(e.currentTarget.value);
+
+
+  e.preventDefault();
   
 
 }
  return (
   <>
     {carsArray.map((car, index) => (
+      
       <div key={car.id} className="box">
         <img src={car.pictureLink} alt={car.model} />
 
@@ -62,17 +66,21 @@ export default function HomePage() {
         <p>
           <small>{car.yearMade}</small>
         </p>
+      <form onSubmit={submitHandler}>
+        <Add />
 
+        </form>
         
-        <button onClick={() => deleteCar(index)} id="deleteBtn">
+        {/* <button onClick={() => deleteCar(index)} id="deleteBtn">
           Delete
-        </button>
+        </button> */}
       </div>
+      
       
     ))
     
     }
-  <Add />
+  
     
   </>
 );

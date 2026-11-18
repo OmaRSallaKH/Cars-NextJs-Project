@@ -1,9 +1,47 @@
+'use client'
+import React, { useState } from 'react';
 
+class car{
+  id: number;
+  model: string;
+  price: number;
+  yearMade: number;
+  pictureLink: string;
+
+  constructor(id: number, model: string, price: number, yearMade: number, pictureLink: string){
+    this.id = id;
+    this.model = model;
+    this.price = price;
+    this.yearMade = yearMade;
+    this.pictureLink = pictureLink;
+
+  }
+}
+
+
+
+
+let car0 = new car(0,"Mercedes C200", 7500, 2009, "mercedesC200.webp");
+let car1 = new car(1,"BYD Seagull", 12000, 2024, "seagull.webp")
+let carsArray: car[] = [];
 
 export default function Add() {
-  return (
-    <>
-    <form>
+    const [id, setId] = useState(carsArray.length);
+    
+        function submitHandler(e: React.SyntheticEvent<HTMLFormElement>){
+    
+          setId(e.currentTarget.value);
+    
+    
+      e.preventDefault();
+      
+    }
+    return (
+        <>
+    <form onSubmit={submitHandler}>
+            
+
+        
 
         <div>
             <label>Enter Car's model: 
@@ -41,3 +79,5 @@ export default function Add() {
     </>
   )
 }
+
+
