@@ -1,0 +1,16 @@
+[
+    {
+        "id": 0,
+        "model": "Mercedes C200",
+        "price": 7500,
+        "yearMade": 2009,
+        "pictureLink": "C200.png"
+    },
+    {
+        "id": 1,
+        "model": "BYD Seagull",
+        "price": 12000,
+        "yearMade": 2024,
+        "pictureLink": "Seagull.png"
+    }
+]
