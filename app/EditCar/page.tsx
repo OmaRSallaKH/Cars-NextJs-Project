@@ -9,7 +9,7 @@ export default function Edit() {
     <div>
         <label>
         Change car's model: 
-        {/* <input type="text" placeholder={car.model} /> */}
+        {/* <input type="text" placeholder={carsArray.model} /> */}
         </label>
     </div>
 

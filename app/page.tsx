@@ -1,8 +1,10 @@
 'use client'
-
+// import Add from "./AddCar/page";
 import { useState } from "react";
 import Add from "./AddCar/page";
-class car{
+
+
+    class car{
   id: number;
   model: string;
   price: number;
@@ -22,41 +24,30 @@ class car{
 
 
 
+
 let car0 = new car(0,"Mercedes C200", 7500, 2009, "mercedesC200.webp");
 let car1 = new car(1,"BYD Seagull", 12000, 2024, "seagull.webp")
+
+
 let carsArray: car[] = [];
 
+carsArray.push(car0,car1);
 
 
-
-
-
-
-
-function deleteCar(desiredCarId: number){
+// function deleteCar(desiredCarId: number){
   
-    carsArray.splice(desiredCarId);
+//     carsArray.splice(desiredCarId);
     
-}
+// }
 
 export default function HomePage() {
 
-    const [id, setId] = useState(carsArray.length);
 
-    function submitHandler(e: React.SyntheticEvent<HTMLFormElement>){
-
-      setId(e.currentTarget.value);
-
-
-  e.preventDefault();
-  
-
-}
  return (
-  <>
-    {carsArray.map((car, index) => (
+  <main>
+    {carsArray.map((car) => (
       
-      <div key={car.id} className="box">
+      <div key={car.id}>
         <img src={car.pictureLink} alt={car.model} />
 
         <h2>{car.model}</h2>
@@ -66,30 +57,23 @@ export default function HomePage() {
         <p>
           <small>{car.yearMade}</small>
         </p>
-      <form onSubmit={submitHandler}>
-        <Add />
-
-        </form>
-        
-        {/* <button onClick={() => deleteCar(index)} id="deleteBtn">
-          Delete
-        </button> */}
       </div>
-      
       
     ))
     
     }
-  
-    
-  </>
+        
+
+
+  </main>
+
 );
 
   // return (
   //   <>
     
   //     <main >
-  //       <div key={carsArray[0].id} className="box"  >
+  //       <div key={carsArray[0].id}>
           
   //         <img src = {carsArray[0].pictureLink} alt={carsArray[0].model}></img>
 
@@ -100,9 +84,9 @@ export default function HomePage() {
   //         <p><small>{carsArray[0].yearMade}</small></p>
 
           
-  //         <button onClick = {() => deleteCar(0)} id="deleteBtn" >
+  //         {/* <button onClick = {() => deleteCar(0)} id="deleteBtn" >
   //         Delete 
-  //       </button>
+  //       </button> */}
 
   //       </div>
   //       <div key={carsArray[1].id} className="box">

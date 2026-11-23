@@ -1,63 +1,59 @@
 'use client'
-import React, { useState } from 'react';
+import React, { useId, useState } from 'react';
 
-class car{
-  id: number;
-  model: string;
-  price: number;
-  yearMade: number;
-  pictureLink: string;
-
-  constructor(id: number, model: string, price: number, yearMade: number, pictureLink: string){
-    this.id = id;
-    this.model = model;
-    this.price = price;
-    this.yearMade = yearMade;
-    this.pictureLink = pictureLink;
-
-  }
-}
+import type { ChangeEvent, SubmitEvent } from 'react';
 
 
-
-
-let car0 = new car(0,"Mercedes C200", 7500, 2009, "mercedesC200.webp");
-let car1 = new car(1,"BYD Seagull", 12000, 2024, "seagull.webp")
-let carsArray: car[] = [];
+    let [modelState, setModel] = useState('VolksWagen');
+    const [yearMadeState, setYearMade] = useState('2019');
+    const [priceState, setPrice] = useState('22000');
+    
 
 export default function Add() {
-    const [id, setId] = useState(carsArray.length);
+
+
+
     
-        function submitHandler(e: React.SyntheticEvent<HTMLFormElement>){
-    
-          setId(e.currentTarget.value);
-    
-    
-      e.preventDefault();
-      
+let tempArray = [modelState, yearMadeState, priceState]
+
+    function handleSubmit (e: SubmitEvent<HTMLFormElement>){
+        e.preventDefault()   
     }
+    
+    
     return (
         <>
-    <form onSubmit={submitHandler}>
-            
-
         
-
+    <form onSubmit={handleSubmit} id="form">
+            
         <div>
             <label>Enter Car's model: 
-            <input id="modelInput" name="modelInput" type="text" placeholder='ex: Mercedes C200'  />
+            <input id="modelInput" name="modelInput" type="text" placeholder='ex: Mercedes C200'  
+            
+            onChange={(e) => setModel(e.target.value)}
+            value={modelState}
+            />
         </label>
         </div>
 
         <div>
             <label>Enter car's creation year:
-                <input id="yearMadeInput" name="yearMadeInput" type="number" placeholder='ex: 2009' />
+                <input id="yearMadeInput" name="yearMadeInput" type="number" placeholder='ex: 2009'
+                
+                onChange={(e) => setYearMade(e.target.value)}
+                value={yearMadeState}
+                />
             </label>
         </div>
 
         <div>
             <label>Enter car's price:
-                <input id= "priceInput" name="priceInput" type="number" placeholder='ex: 7500'/>
+                <input id= "priceInput" name="priceInput" type="number" placeholder='ex: 7500'
+                
+                onChange={(e) => setPrice(e.target.value)}
+                value={priceState}
+                
+                />
             </label>
         </div>
 
@@ -69,12 +65,11 @@ export default function Add() {
         </div>
 
         <div>
-        <button id="addBtn" type="submit">Add Car</button>
+        <button id="addBtn" type="submit" 
+        >Add Car</button>
         </div>
 
     </form>
-    
-    
     
     </>
   )
