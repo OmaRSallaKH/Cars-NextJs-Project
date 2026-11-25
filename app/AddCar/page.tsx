@@ -1,44 +1,48 @@
 'use client'
-import React, { useId, useState } from 'react';
+import React, { useState } from 'react';
+import type { SubmitEvent } from 'react';
 
-import type { ChangeEvent, SubmitEvent } from 'react';
+interface Props {
+    addCar: (newCar: any) => void;
+}
 
+export default function Add({addCar}: Props) {
 
-    let [modelState, setModel] = useState('VolksWagen');
-    const [yearMadeState, setYearMade] = useState('2019');
-    const [priceState, setPrice] = useState('22000');
+    const [modelState, setModel] = useState('');
+    const [yearMadeState, setYearMade] = useState('');
+    const [priceState, setPrice] = useState('');
+
     
-
-export default function Add() {
-
-
-
-    
-let tempArray = [modelState, yearMadeState, priceState]
 
     function handleSubmit (e: SubmitEvent<HTMLFormElement>){
-        e.preventDefault()   
+        e.preventDefault()
+        let newCar = {
+        "model": modelState, "yearMade": yearMadeState, "price": priceState
     }
-    
-    
+    console.log("addCar:", addCar);
+    console.log("Type:", typeof addCar);
+    addCar(newCar);
+    }
+
     return (
         <>
         
-    <form onSubmit={handleSubmit} id="form">
+    <form action= "./page.tsx" onSubmit={handleSubmit} id="form">
             
         <div>
             <label>Enter Car's model: 
-            <input id="modelInput" name="modelInput" type="text" placeholder='ex: Mercedes C200'  
+            <input id="modelInput" name="modelInput" type="text" placeholder='VolksWagen'  
             
             onChange={(e) => setModel(e.target.value)}
             value={modelState}
+            
             />
         </label>
         </div>
 
         <div>
             <label>Enter car's creation year:
-                <input id="yearMadeInput" name="yearMadeInput" type="number" placeholder='ex: 2009'
+                <input id="yearMadeInput" name="yearMadeInput" type="number" placeholder='2019'
                 
                 onChange={(e) => setYearMade(e.target.value)}
                 value={yearMadeState}
@@ -48,7 +52,7 @@ let tempArray = [modelState, yearMadeState, priceState]
 
         <div>
             <label>Enter car's price:
-                <input id= "priceInput" name="priceInput" type="number" placeholder='ex: 7500'
+                <input id= "priceInput" name="priceInput" type="number" placeholder='22000'
                 
                 onChange={(e) => setPrice(e.target.value)}
                 value={priceState}
@@ -74,5 +78,3 @@ let tempArray = [modelState, yearMadeState, priceState]
     </>
   )
 }
-
-

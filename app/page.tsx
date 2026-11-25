@@ -1,10 +1,9 @@
 'use client'
-// import Add from "./AddCar/page";
 import { useState } from "react";
 import Add from "./AddCar/page";
 
 
-    class car{
+class car{
   id: number;
   model: string;
   price: number;
@@ -42,32 +41,38 @@ carsArray.push(car0,car1);
 
 export default function HomePage() {
 
+  const [carsArray, setCarsArray] = useState<car[]>([car0, car1]);
+
+const handleAddCar = (newCar: any) => {
+    setCarsArray([...carsArray, newCar]);
+};
 
  return (
-  <main>
-    {carsArray.map((car) => (
-      
-      <div key={car.id}>
-        <img src={car.pictureLink} alt={car.model} />
-
-        <h2>{car.model}</h2>
-
-        <p>${car.price}</p>
-
-        <p>
-          <small>{car.yearMade}</small>
-        </p>
-      </div>
-      
-    ))
+  <>
     
-    }
+      
+      <Add addCar={handleAddCar} />
+    
+    <main>
+      {carsArray.map((car) => (
         
+        <div key={car.id}>
+          <img src={car.pictureLink} alt={car.model} />
 
+          <h2>{car.model}</h2>
 
-  </main>
+          <p>${car.price}</p>
 
+          <p>
+            <small>{car.yearMade}</small>
+          </p>
+        </div>
+      ))
+      }
+    </main>
+  </>
 );
+
 
   // return (
   //   <>

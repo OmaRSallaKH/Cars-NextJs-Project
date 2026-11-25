@@ -5,7 +5,7 @@ export default function Edit() {
 
   return (
     <>
-    <form action="./">
+    <form>
     <div>
         <label>
         Change car's model: 
