@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 'use client'
 import { SubmitEvent } from 'react'
 import { useState } from 'react';
@@ -25,6 +26,20 @@ export default function AddCar() {
         <button type='submit'>Add Car</button>
 
     </form>
+=======
+import React from 'react'
+import Add from './Add'
+
+const cars = [];
+
+function addCar(){
+
+}
+export default function page() {
+  return (
+    <>
+    <Add addCar={addCar}/>
+>>>>>>> 89cf2c4 (Done with Add on same page and trying delete functionality now)
     </>
   )
 }
