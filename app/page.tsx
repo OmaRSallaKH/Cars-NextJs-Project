@@ -7,10 +7,10 @@ import { SubmitEvent } from "react";
 
 class car{
   id: number;
-  model: string;
-  price: number;
-  yearMade: number;
-  pictureLink: string;
+  model?: string;
+  price?: number;
+  yearMade?: number;
+  pictureLink?: string;
 
   constructor(id: number, model: string, price: number, yearMade: number, pictureLink: string){
     this.id = id;
@@ -45,7 +45,7 @@ export default function HomePage() {
     
     
 
-    const [carArrayState, setCarArrayState] = useState([car0,car1])
+    const [carArrayState, setCarArrayState] = useState([car0,car1,])
 
     function handleAddCar (newCar: car)  {
       setCarArrayState([...carArrayState, newCar])
@@ -70,23 +70,22 @@ function handleEdit(id: number, modelEdit: string, yearMadeEdit: number, priceEd
     }else{
       alert("Something has gone wrong.")
     }
-      if(modelEdit != ""){
+        console.log(carArrayState);
         // carArrayState[id].model = modelEditState;
-        setCarArrayState([])
-      }
-      if(yearMadeEdit != null){
-        // carArrayState[id].yearMade = parseInt(yearMadeState);
+        setCarArrayState([...carArrayState, {id: id, model: modelEditState, price: parseInt(priceEditState), yearMade: parseInt(yearMadeState), pictureLink: pictureEditState}])
+      
 
-      }
-      if(priceEdit != null){
-        // carArrayState[id].price = parseInt(priceEditState);
+        // setCarArrayState([{id: id, yearMade: parseInt(yearMadeState)}])
 
-      }
-      if(pictureEdit != null){
-        // carArrayState[id].pictureLink = pictureEditState;
-      }else{
-        // carArrayState[id].pictureLink = "seagull.webp"
-      }
+      
+      
+        // setCarArrayState([{id: id, price: parseInt(priceEditState)}])
+
+
+        // setCarArrayState([{id: id, pictureLink: pictureEditState}])
+      
+
+     
       console.log(carArrayState)
     }
 
@@ -105,7 +104,7 @@ function handleEdit(id: number, modelEdit: string, yearMadeEdit: number, priceEd
               <h2>{car.model}</h2>
               <p>${car.price}</p>
               <p> <small>{car.yearMade}</small> </p>
-              <h3> <button onClick={() => deleteCar(car.id)}> Delete</button> </h3>
+              <h3> <button onClick={() => deleteCar(index)}> Delete</button> </h3>
               {/* <h4><EditCar getCarArray={carArrayState} /></h4> */}
               
               <h4><form onSubmit={handleSubmit}>
