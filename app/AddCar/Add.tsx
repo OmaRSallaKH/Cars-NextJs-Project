@@ -21,6 +21,7 @@ export default function Add({addCar}: Props) { // I need to add in the function 
         let newCar = {
             "model": modelState, "yearMade": yearMadeState, "price": priceState, "pictureLink": pictureState
     }
+    
     addCar(newCar);
     
     }
@@ -57,7 +58,7 @@ export default function Add({addCar}: Props) { // I need to add in the function 
 
         <div>
             <label>Enter the car's image</label>
-            <input type="file" id="imageInput" name="imageInput" defaultValue={"seagull.webp"}
+            <input type="file" id="imageInput" name="imageInput" 
              onChange={(e) => setPictureState(e.target.value)}
              value={pictureState}/>
         </div>
